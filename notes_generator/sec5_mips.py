@@ -95,7 +95,8 @@ From the course specification, the 16 instructions correspond to the group seque
 \begin{table}[h!]
 \centering
 \small
-\begin{tabularx}{\textwidth}{c c c c l l p{4.2cm}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{c c c c l l X}
 \toprule
 \textbf{Mnemonic} & \textbf{Opcode (Hex)} & \textbf{Opcode (Bin)} & \textbf{Format} & \textbf{Syntax} & \textbf{RTL Operation} & \textbf{ALU Operation} \\
 \midrule
@@ -106,13 +107,13 @@ From the course specification, the 16 instructions correspond to the group seque
 \inst{add}  & \hex{4} & \texttt{0100} & R-Type & \texttt{add \$rd, \$rs, \$rt}   & $R[rd] \leftarrow R[rs] + R[rt]$ & Add \\
 \inst{srl}  & \hex{5} & \texttt{0101} & S-Type & \texttt{srl \$rd, \$rs, shamt}  & $R[rd] \leftarrow R[rs] \gg \text{shamt}$ & Shift Right Logical \\
 \inst{and}  & \hex{6} & \texttt{0110} & R-Type & \texttt{and \$rd, \$rs, \$rt}   & $R[rd] \leftarrow R[rs] \land R[rt]$ & Bitwise AND \\
-\inst{sw}   & \hex{7} & \texttt{0111} & I-Type & \texttt{sw \$rt, offset(\$rs)}  & $\text{Mem}[R[rs]+\text{off}] \leftarrow R[rt]$ & Add (Address calculation) \\
+\inst{sw}   & \hex{7} & \texttt{0111} & I-Type & \texttt{sw \$rt, offset(\$rs)}  & $\text{Mem}[R[rs]+\text{off}] \leftarrow R[rt]$ & Add (Address calc) \\
 \inst{nor}  & \hex{8} & \texttt{1000} & R-Type & \texttt{nor \$rd, \$rs, \$rt}   & $R[rd] \leftarrow \overline{R[rs] \lor R[rt]}$ & Bitwise NOR \\
 \inst{addi} & \hex{9} & \texttt{1001} & I-Type & \texttt{addi \$rt, \$rs, imm}   & $R[rt] \leftarrow R[rs] + \text{imm}$ & Add \\
 \inst{bneq} & \hex{A} & \texttt{1010} & I-Type & \texttt{bneq \$rs, \$rt, offset}& if ($R[rs] \neq R[rt]$) $PC \leftarrow PC + 1 + \text{off}$ & Subtract ($R[rs] - R[rt]$) \\
 \inst{sub}  & \hex{B} & \texttt{1011} & R-Type & \texttt{sub \$rd, \$rs, \$rt}   & $R[rd] \leftarrow R[rs] - R[rt]$ & Subtract \\
 \inst{andi} & \hex{C} & \texttt{1100} & I-Type & \texttt{andi \$rt, \$rs, imm}   & $R[rt] \leftarrow R[rs] \land \text{imm}$ & Bitwise AND \\
-\inst{lw}   & \hex{D} & \texttt{1101} & I-Type & \texttt{lw \$rt, offset(\$rs)}  & $R[rt] \leftarrow \text{Mem}[R[rs]+\text{off}]$ & Add (Address calculation) \\
+\inst{lw}   & \hex{D} & \texttt{1101} & I-Type & \texttt{lw \$rt, offset(\$rs)}  & $R[rt] \leftarrow \text{Mem}[R[rs]+\text{off}]$ & Add (Address calc) \\
 \inst{j}    & \hex{E} & \texttt{1110} & J-Type & \texttt{j target}               & $PC \leftarrow \text{target}$ & Unused (default Add) \\
 \inst{or}   & \hex{F} & \texttt{1111} & R-Type & \texttt{or \$rd, \$rs, \$rt}    & $R[rd] \leftarrow R[rs] \lor R[rt]$ & Bitwise OR \\
 \bottomrule
@@ -131,6 +132,7 @@ The following table shows the \textbf{exact 12-bit microcode control word} and i
 \begin{table}[h!]
 \centering
 \scriptsize
+\setlength{\tabcolsep}{2.2pt}
 \begin{tabularx}{\textwidth}{l c c c c c c c c c c c c}
 \toprule
 \textbf{Instr} & \textbf{Opcode} & \textbf{Word} & \textbf{Branch} & \textbf{BranchNE} & \textbf{Jump} & \textbf{RegWrite} & \textbf{MemRead} & \textbf{MemWrite} & \textbf{ALUSrc} & \textbf{ALUCtrl} & \textbf{DestSel} & \textbf{MemToReg} \\
@@ -191,7 +193,8 @@ To derive the signals on the fly during a quiz, reason through the datapath requ
 \begin{table}[h!]
 \centering
 \small
-\begin{tabularx}{\textwidth}{l l p{6.5cm} l}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{l l p{4.5cm} X}
 \toprule
 \textbf{Instruction 1} & \textbf{Instruction 2} & \textbf{Signals That Differ} & \textbf{Architectural Reason} \\
 \midrule

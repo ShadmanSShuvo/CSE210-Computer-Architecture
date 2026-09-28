@@ -24,9 +24,11 @@ During the CSE 210 lab viva, the course instructors directly tested your ability
 \end{enumerate}
 
 \textbf{Core Exam Strategy:} You must be able to reason \textbf{bidirectionally}:
-\[
-\text{Architecture Concept} \iff \text{Datapath Schematics} \iff \text{Control Signals} \iff \text{Numerical / Bit Trace} \iff \text{Final Flag / Value}
-\]
+\begin{center}
+\small
+$\text{Architecture Concept} \iff \text{Datapath Schematics} \iff \text{Control Signals}$ \\
+$\iff \text{Numerical / Bit Trace} \iff \text{Final Flag / Value}$
+\end{center}
 Throughout this master note, every topic is anchored directly in the repository's source circuits (\texttt{ALU.circ}, \texttt{FPA3.circ}, \texttt{MIPS.circ}), official specifications, and assembler code.
 \end{vivabox}
 
