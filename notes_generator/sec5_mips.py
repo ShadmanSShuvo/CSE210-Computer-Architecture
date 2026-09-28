@@ -94,28 +94,28 @@ From the course specification, the 16 instructions correspond to the group seque
 
 \begin{table}[h!]
 \centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{c c c c l l X}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{c c c c l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm}}
 \toprule
-\textbf{Mnemonic} & \textbf{Opcode (Hex)} & \textbf{Opcode (Bin)} & \textbf{Format} & \textbf{Syntax} & \textbf{RTL Operation} & \textbf{ALU Operation} \\
+\textbf{Mnemonic} & \textbf{Opcode} & \textbf{Bin} & \textbf{Type} & \textbf{Syntax} & \textbf{RTL Operation} & \textbf{ALU Operation} \\
 \midrule
-\inst{beq}  & \hex{0} & \texttt{0000} & I-Type & \texttt{beq \$rs, \$rt, offset} & if ($R[rs] == R[rt]$) $PC \leftarrow PC + 1 + \text{off}$ & Subtract ($R[rs] - R[rt]$) \\
-\inst{ori}  & \hex{1} & \texttt{0001} & I-Type & \texttt{ori \$rt, \$rs, imm}    & $R[rt] \leftarrow R[rs] \lor \text{imm}$ & Bitwise OR \\
-\inst{subi} & \hex{2} & \texttt{0010} & I-Type & \texttt{subi \$rt, \$rs, imm}   & $R[rt] \leftarrow R[rs] - \text{imm}$ & Subtract \\
-\inst{sll}  & \hex{3} & \texttt{0011} & S-Type & \texttt{sll \$rd, \$rs, shamt}  & $R[rd] \leftarrow R[rs] \ll \text{shamt}$ & Shift Left Logical \\
-\inst{add}  & \hex{4} & \texttt{0100} & R-Type & \texttt{add \$rd, \$rs, \$rt}   & $R[rd] \leftarrow R[rs] + R[rt]$ & Add \\
-\inst{srl}  & \hex{5} & \texttt{0101} & S-Type & \texttt{srl \$rd, \$rs, shamt}  & $R[rd] \leftarrow R[rs] \gg \text{shamt}$ & Shift Right Logical \\
-\inst{and}  & \hex{6} & \texttt{0110} & R-Type & \texttt{and \$rd, \$rs, \$rt}   & $R[rd] \leftarrow R[rs] \land R[rt]$ & Bitwise AND \\
-\inst{sw}   & \hex{7} & \texttt{0111} & I-Type & \texttt{sw \$rt, offset(\$rs)}  & $\text{Mem}[R[rs]+\text{off}] \leftarrow R[rt]$ & Add (Address calc) \\
-\inst{nor}  & \hex{8} & \texttt{1000} & R-Type & \texttt{nor \$rd, \$rs, \$rt}   & $R[rd] \leftarrow \overline{R[rs] \lor R[rt]}$ & Bitwise NOR \\
-\inst{addi} & \hex{9} & \texttt{1001} & I-Type & \texttt{addi \$rt, \$rs, imm}   & $R[rt] \leftarrow R[rs] + \text{imm}$ & Add \\
-\inst{bneq} & \hex{A} & \texttt{1010} & I-Type & \texttt{bneq \$rs, \$rt, offset}& if ($R[rs] \neq R[rt]$) $PC \leftarrow PC + 1 + \text{off}$ & Subtract ($R[rs] - R[rt]$) \\
-\inst{sub}  & \hex{B} & \texttt{1011} & R-Type & \texttt{sub \$rd, \$rs, \$rt}   & $R[rd] \leftarrow R[rs] - R[rt]$ & Subtract \\
-\inst{andi} & \hex{C} & \texttt{1100} & I-Type & \texttt{andi \$rt, \$rs, imm}   & $R[rt] \leftarrow R[rs] \land \text{imm}$ & Bitwise AND \\
-\inst{lw}   & \hex{D} & \texttt{1101} & I-Type & \texttt{lw \$rt, offset(\$rs)}  & $R[rt] \leftarrow \text{Mem}[R[rs]+\text{off}]$ & Add (Address calc) \\
-\inst{j}    & \hex{E} & \texttt{1110} & J-Type & \texttt{j target}               & $PC \leftarrow \text{target}$ & Unused (default Add) \\
-\inst{or}   & \hex{F} & \texttt{1111} & R-Type & \texttt{or \$rd, \$rs, \$rt}    & $R[rd] \leftarrow R[rs] \lor R[rt]$ & Bitwise OR \\
+\inst{beq}  & \hex{0} & \texttt{0000} & I & \texttt{beq \$rs, \$rt, off} & if ($R[rs] == R[rt]$) $PC \leftarrow PC + 1 + \text{off}$ & Subtract ($R[rs] - R[rt]$) \\
+\inst{ori}  & \hex{1} & \texttt{0001} & I & \texttt{ori \$rt, \$rs, imm} & $R[rt] \leftarrow R[rs] \lor \text{imm}$ & Bitwise OR \\
+\inst{subi} & \hex{2} & \texttt{0010} & I & \texttt{subi \$rt, \$rs, imm}& $R[rt] \leftarrow R[rs] - \text{imm}$ & Subtract \\
+\inst{sll}  & \hex{3} & \texttt{0011} & S & \texttt{sll \$rd, \$rs, shamt} & $R[rd] \leftarrow R[rs] \ll \text{shamt}$ & Shift Left Logical \\
+\inst{add}  & \hex{4} & \texttt{0100} & R & \texttt{add \$rd, \$rs, \$rt}& $R[rd] \leftarrow R[rs] + R[rt]$ & Add \\
+\inst{srl}  & \hex{5} & \texttt{0101} & S & \texttt{srl \$rd, \$rs, shamt} & $R[rd] \leftarrow R[rs] \gg \text{shamt}$ & Shift Right Logical \\
+\inst{and}  & \hex{6} & \texttt{0110} & R & \texttt{and \$rd, \$rs, \$rt}& $R[rd] \leftarrow R[rs] \land R[rt]$ & Bitwise AND \\
+\inst{sw}   & \hex{7} & \texttt{0111} & I & \texttt{sw \$rt, off(\$rs)}  & $\text{Mem}[R[rs]+\text{off}] \leftarrow R[rt]$ & Add (Address calc) \\
+\inst{nor}  & \hex{8} & \texttt{1000} & R & \texttt{nor \$rd, \$rs, \$rt}& $R[rd] \leftarrow \overline{R[rs] \lor R[rt]}$ & Bitwise NOR \\
+\inst{addi} & \hex{9} & \texttt{1001} & I & \texttt{addi \$rt, \$rs, imm}& $R[rt] \leftarrow R[rs] + \text{imm}$ & Add \\
+\inst{bneq} & \hex{A} & \texttt{1010} & I & \texttt{bneq \$rs, \$rt, off}& if ($R[rs] \neq R[rt]$) $PC \leftarrow PC + 1 + \text{off}$ & Subtract ($R[rs] - R[rt]$) \\
+\inst{sub}  & \hex{B} & \texttt{1011} & R & \texttt{sub \$rd, \$rs, \$rt}& $R[rd] \leftarrow R[rs] - R[rt]$ & Subtract \\
+\inst{andi} & \hex{C} & \texttt{1100} & I & \texttt{andi \$rt, \$rs, imm}& $R[rt] \leftarrow R[rs] \land \text{imm}$ & Bitwise AND \\
+\inst{lw}   & \hex{D} & \texttt{1101} & I & \texttt{lw \$rt, off(\$rs)}  & $R[rt] \leftarrow \text{Mem}[R[rs]+\text{off}]$ & Add (Address calc) \\
+\inst{j}    & \hex{E} & \texttt{1110} & J & \texttt{j target}            & $PC \leftarrow \text{target}$ & Unused (default Add) \\
+\inst{or}   & \hex{F} & \texttt{1111} & R & \texttt{or \$rd, \$rs, \$rt} & $R[rd] \leftarrow R[rs] \lor R[rt]$ & Bitwise OR \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -216,7 +216,7 @@ To derive the signals on the fly during a quiz, reason through the datapath requ
       \item \texttt{01}: Taken branch target ($\text{BranchTarget} = PC + 1 + \text{SignExt}(\text{offset})$).
       \item \texttt{10}: Jump target ($\text{JumpTarget} = \text{TargetAddress}[7:0]$).
     \end{itemize}
-  \item \textbf{\texttt{INSTRUCTION\_DECODER}:} Unpacks 16-bit word into \texttt{Opcode[15:12]}, \texttt{Register1[11:8]}, \texttt{Register2[7:4]}, \texttt{ImmediateOrLow[3:0]}, and \texttt{JumpAddress[11:4]}.
+  \item \textbf{\texttt{INSTRUCTION\_DECODER}:} Unpacks 16-bit word into \texttt{Opcode[15:12]}, \texttt{Reg1[11:8]}, \texttt{Reg2[7:4]}, \texttt{Immediate[3:0]}, and \texttt{JumpAddress[11:4]}.
   \item \textbf{\texttt{REGISTER\_FILE}:} Dual-read, single-write register bank with 6 4-bit registers (\reg{\$zero}, \reg{\$t0}--\reg{\$t4}). \reg{\$zero} hardwired to 0. Writing is synchronous on the falling clock edge when \texttt{RegWrite = 1}.
   \item \textbf{\texttt{ALU\_UNIT}:} 4-bit arithmetic and logic core with 8:1 multiplexer. Includes 4-bit adder, subtractor, AND gate, OR gate, NOR gate, left shifter, and right shifter. A 4-bit comparator asserts \texttt{Zero = 1} when \texttt{ALUResult == 0000}.
   \item \textbf{\texttt{ADDRESS\_UNIT}:} Computes memory effective address: $\text{ZeroExt}(R[base]) + \text{SignExt}(\text{offset})$.
@@ -225,7 +225,7 @@ To derive the signals on the fly during a quiz, reason through the datapath requ
 
 \subsection{Dedicated Hardware Stack: \texttt{push} and \texttt{pop}}
 
-Rather than requiring software to manually increment and decrement pointers, the custom processor features \textbf{hardware-managed stack operations}:
+Unlike standard MIPS where software manually increments or decrements pointers, our processor features dedicated \textbf{hardware-managed stack operations}:
 
 \begin{formulabox}[Hardware Stack Operation Protocol]
 \begin{itemize}

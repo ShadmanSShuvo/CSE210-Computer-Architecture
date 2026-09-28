@@ -5,27 +5,27 @@ APPENDIX = r"""
 \begin{table}[h!]
 \centering
 \small
-\begin{tabularx}{\textwidth}{l p{4.2cm} X}
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}p{4.6cm} X}
 \toprule
 \textbf{Assignment} & \textbf{Key Files in Repository} & \textbf{Content \& Primary Exam Relevance} \\
 \midrule
-\textbf{ALU} & \texttt{Assignment-1-ALU/ALU.circ} & Complete Logisim circuit for 4-bit ALU with 74xx ICs and status flag gates. \\
-& \texttt{January\_2026\_CSE\_210\_...pdf} & Assignment 1 specification detailing Section A1 Group 1 operations. \\
-& \texttt{Assignment-1-ALU/README.md} & IC manifest, K-map minimizations, and operation truth tables. \\
+\textbf{ALU} & \path{Assignment-1-ALU/ALU.circ} & Complete Logisim circuit for 4-bit ALU with 74xx ICs and status flag gates. \\
+& \path{January_2026_CSE_210_...pdf} & Assignment 1 specification detailing Section A1 Group 1 operations. \\
+& \path{Assignment-1-ALU/README.md} & IC manifest, K-map minimizations, and operation truth tables. \\
 \midrule
-\textbf{FPA} & \texttt{Assignment-2-FPA/FPA3.circ} & Logisim circuit with 18 submodules for 16-bit Floating Point Adder. \\
-& \texttt{CSE210\_Assignment2.pdf} & FP16 format specifications (1 sign, 5 exponent, 10 fraction). \\
-& \texttt{CSE210\_Assignment2testcases.pdf} & 5 canonical test cases covering normal sum, overflow, rounding, underflow. \\
-& \texttt{FPA\_BlockDiagram.pdf} & 3-stage hardware pipeline block diagram and submodule interconnects. \\
+\textbf{FPA} & \path{Assignment-2-FPA/FPA3.circ} & Logisim circuit with 18 submodules for 16-bit Floating Point Adder. \\
+& \path{CSE210_Assignment2.pdf} & FP16 format specifications (1 sign, 5 exponent, 10 fraction). \\
+& \path{CSE210_Assignment2testcases.pdf} & 5 canonical test cases covering normal sum, overflow, rounding, underflow. \\
+& \path{FPA_BlockDiagram.pdf} & 3-stage hardware pipeline block diagram and submodule interconnects. \\
 \midrule
-\textbf{MIPS} & \texttt{Assignment-3-MIPS/MIPS.circ} & Full 4-bit MIPS processor circuit with 12-bit Control ROM and submodules. \\
-& \texttt{mips4\_assembler.py} & Python 2-pass assembler with far-branch expansion and hex generator. \\
-& \texttt{code.asm} / \texttt{code.lst} & Comprehensive ISA validation program testing all 16 instructions and stack. \\
-& \texttt{program.asm} / \texttt{program.lst} & Quick-start demo program. \\
-& \texttt{Jan\_2026\_CSE\_210\_MIPS.pdf} & Assignment 3 specification and group opcode sequence mapping. \\
+\textbf{MIPS} & \path{Assignment-3-MIPS/MIPS.circ} & Full 4-bit MIPS processor circuit with 12-bit Control ROM and submodules. \\
+& \path{mips4_assembler.py} & Python 2-pass assembler with far-branch expansion and hex generator. \\
+& \path{code.asm} / \path{code.lst} & Comprehensive ISA validation program testing all 16 instructions and stack. \\
+& \path{program.asm} / \path{program.lst} & Quick-start demo program. \\
+& \path{Jan_2026_CSE_210_MIPS.pdf} & Assignment 3 specification and group opcode sequence mapping. \\
 \midrule
-\textbf{Online} & \texttt{MIPS-Online/MIPS\_Online.pdf} & Exam question sheet containing Sections A, B, and C recursive functions. \\
-& \texttt{MIPS-Online/README.md} & Complete 32-bit MIPS assembly solutions and recursion notes. \\
+\textbf{Online} & \path{MIPS-Online/MIPS_Online.pdf} & Exam question sheet containing Sections A, B, and C recursive functions. \\
+& \path{MIPS-Online/README.md} & Complete 32-bit MIPS assembly solutions and recursion notes. \\
 \bottomrule
 \end{tabularx}
 \end{table}

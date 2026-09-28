@@ -8,7 +8,7 @@ Digital hardware represents integers using fixed-width bit vectors. For an $n$-b
 \begin{table}[h!]
 \centering
 \small
-\begin{tabularx}{\textwidth}{l c c c p{4.5cm}}
+\begin{tabularx}{\textwidth}{l c c c X}
 \toprule
 \textbf{Representation} & \textbf{Range ($n=4$)} & \textbf{Formula for Value} & \textbf{Zeroes} & \textbf{Hardware Consequence} \\
 \midrule

@@ -38,8 +38,9 @@ The CSE 210 Computer Architecture Sessional curriculum forms a continuous, botto
 
 \begin{table}[h!]
 \centering
-\small
-\begin{tabularx}{\textwidth}{l p{3.2cm} p{3.4cm} p{3.6cm} p{3.4cm}}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{l X X X X}
 \toprule
 \textbf{Parameter} & \textbf{Assignment 1: ALU} & \textbf{Assignment 2: FPA} & \textbf{Assignment 3: MIPS} & \textbf{MIPS Online} \\
 \midrule
